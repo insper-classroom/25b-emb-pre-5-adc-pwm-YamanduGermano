@@ -25,14 +25,26 @@ void data_task(void *p) {
 
 void process_task(void *p) {
     int data = 0;
+    int buffer[5];
+    
+    for (int i = 0; i>5; i++){
+        buffer[i] = 0;
+    }
 
+    // printf("filtrado,bruto\n");
     while (true) {
         if (xQueueReceive(xQueueData, &data, 100)) {
             // implementar filtro aqui!
+            int soma = 0;
+            for (int i = 4; i>0; i--){
+                buffer[i] = buffer[i-1];
+                soma += buffer[i];
+            }
 
-
-
-
+            buffer[0] = data;
+            soma += data;
+            // printf("%d, %d\n",soma/5,data);
+            printf("%d\n",soma/5);
             // deixar esse delay!
             vTaskDelay(pdMS_TO_TICKS(50));
         }
